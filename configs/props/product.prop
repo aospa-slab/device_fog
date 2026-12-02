@@ -1,7 +1,7 @@
-PRODUCT_PRODUCT_PROPERTIES += \
-    ro.charger.enable_suspend=true \
-    persist.vendor.quick.charge=1 \
-    ro.charger.disable_init_blank=true
+ro.charger.enable_suspend=true 
+persist.vendor.quick.charge=1 
+ro.charger.disable_init_blank=true
+ro.bpf.kver_override=5.10.239
 
 # Audio
 audio_para_version=C3Q-Audiopara-V01-20211102

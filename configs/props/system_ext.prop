@@ -1,3 +1,5 @@
+ro.setupwizard.rotation_locked=false
+
 # DPM
 persist.vendor.dpm.feature=11
 

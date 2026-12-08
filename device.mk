@@ -16,6 +16,9 @@ $(call inherit-product, hardware/samsung-ext/interfaces/debug-tools/debug.mk)
 # Project ID Quota
 $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
 
+# Inherit from vendor blobs
+$(call inherit-product, vendor/xiaomi/fog/fog-vendor.mk)
+
 # A/B
 AB_OTA_POSTINSTALL_CONFIG += \
     RUN_POSTINSTALL_system=true \
@@ -513,9 +516,6 @@ PRODUCT_VENDOR_PROPERTIES += \
     persist.vendor.usb.config=mtp,adb
 endif
 
-# Inherit from vendor blobs
-$(call inherit-product, vendor/xiaomi/fog/fog-vendor.mk)
-
 # Verified Boot
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.software.verified_boot.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/android.software.verified_boot.xml \
@@ -706,11 +706,6 @@ PRODUCT_PACKAGES += \
 # Servicetracker
 PRODUCT_PACKAGES += \
     vendor.qti.hardware.servicetracker@1.2.vendor
-
-
-# Ueventd
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/init/ueventd.rc:$(TARGET_COPY_OUT_VENDOR)/etc/ueventd.rc
 
 
 #PRODUCT_PACKAGES_DEBUG += \

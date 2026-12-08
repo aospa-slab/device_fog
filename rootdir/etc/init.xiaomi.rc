@@ -78,6 +78,9 @@ on boot
     chmod 0777 /sys/class/leds/vibrator/state
     chmod 0777 /sys/class/leds/vibrator/duration
     chmod 0777 /sys/class/leds/vibrator/activate
+    chown system system /sys/class/leds/vibrator/state
+    chown system system /sys/class/leds/vibrator/duration
+    chown system system /sys/class/leds/vibrator/activate
 
     #Load exfat driver
     insmod /vendor/lib/modules/exfat.ko
@@ -90,6 +93,10 @@ on boot
     #add flashlight
     chmod 0660 /sys/class/leds/led:torch/brightness
     chown system system /sys/class/leds/led:torch/brightness
+
+    #add C3Q flashlight
+    chmod 0660 /sys/class/leds/flashlight-back/brightness 
+    chown system system /sys/class/leds/flashlight-back/brightness
 
     #add ant_check
     chmod 0777 /sys/class/ant_class/ant_state

@@ -312,7 +312,8 @@ $(call soong_config_set_bool,stagefright,target_disable_thumbnail_block_model,tr
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH) \
-    hardware/xiaomi 
+    hardware/xiaomi \
+    hardware/qcom/wlan/qcwcn/wpa_supplicant_8_lib
 
 # Telephony
 PRODUCT_PACKAGES += \
@@ -441,11 +442,9 @@ PRODUCT_PACKAGES += \
 
 # QTI
 TARGET_COMMON_QTI_COMPONENTS := \
-    alarm \
     audio \
     av \
     bt \
-    charging \
     display \
     gps \
     init \

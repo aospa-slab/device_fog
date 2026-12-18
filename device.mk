@@ -11,7 +11,7 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/launch_with_ven
 $(call inherit-product, vendor/extra/product.mk)
 
 # Debug tools (boot logger, dlopener, strace)
-$(call inherit-product, hardware/samsung-ext/interfaces/debug-tools/debug.mk)
+#$(call inherit-product, hardware/samsung-ext/interfaces/debug-tools/debug.mk)
 
 # Project ID Quota
 $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)

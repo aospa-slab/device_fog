@@ -36,6 +36,8 @@ on init
     # DT2W
     chown system system /proc/tp_gesture
     chmod 0644 /proc/tp_gesture
+    chown system system /sys/touchpanel/double_tap
+    chmod 0664 /sys/touchpanel/double_tap
 
     # Bind mount fastrpc_shell_3 for labelling
     mkdir /mnt/vendor/dsp 0770 root root

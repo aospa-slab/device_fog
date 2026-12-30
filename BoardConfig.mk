@@ -185,6 +185,7 @@ TARGET_SCREEN_DENSITY := 440
 VENDOR_SECURITY_PATCH := $(PLATFORM_SECURITY_PATCH)
 
 # Sepolicy
+include vendor/aospa/sepolicy/libion/sepolicy.mk
 -include device/xiaomi/fog/sepolicy/fog-sepolicy.mk
 
 # Treble flag

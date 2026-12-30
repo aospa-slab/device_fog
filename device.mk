@@ -272,12 +272,12 @@ PRODUCT_VENDOR_PROPERTIES += \
 
 # DPM
 PRODUCT_VENDOR_PROPERTIES += \
-    persist.dpm.feature=1 \
     persist.vendor.dpmhalservice.enable=1
 
 # DRM
 PRODUCT_PACKAGES += \
-    android.hardware.drm-service.clearkey
+    android.hardware.drm-service.clearkey \
+    libcrypto_shim.vendor
 
 PRODUCT_VENDOR_PROPERTIES += \
     drm.service.enabled=true

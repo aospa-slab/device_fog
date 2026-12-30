@@ -67,6 +67,7 @@ PRODUCT_SHIPPING_API_LEVEL := 30
 # Kernel
 PRODUCT_ENABLE_UFFD_GC := true
 PRODUCT_SET_DEBUGFS_RESTRICTIONS := true
+PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
 
 # BPF
 # The 4.19 MagicTime kernel carries the 5.10 BPF backports. Report the

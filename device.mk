@@ -493,6 +493,9 @@ TARGET_COMMON_QTI_COMPONENTS := \
     wlan
 
 # QMI
+PRODUCT_PACKAGES += \
+    libjson
+
 PRODUCT_VENDOR_PROPERTIES += \
     persist.vendor.qcomsysd.enabled=1
 

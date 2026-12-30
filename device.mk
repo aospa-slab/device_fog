@@ -64,6 +64,10 @@ TARGET_SCREEN_WIDTH := 720
 # API level
 PRODUCT_SHIPPING_API_LEVEL := 30
 
+# Kernel
+PRODUCT_ENABLE_UFFD_GC := true
+PRODUCT_SET_DEBUGFS_RESTRICTIONS := true
+
 # Attestation
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.software.device_id_attestation.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.device_id_attestation.xml

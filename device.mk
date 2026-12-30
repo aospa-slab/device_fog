@@ -68,6 +68,12 @@ PRODUCT_SHIPPING_API_LEVEL := 30
 PRODUCT_ENABLE_UFFD_GC := true
 PRODUCT_SET_DEBUGFS_RESTRICTIONS := true
 
+# BPF
+# The 4.19 MagicTime kernel carries the 5.10 BPF backports. Report the
+# backported version so netd/bpfloader can use the newer programs.
+PRODUCT_PRODUCT_PROPERTIES += \
+    ro.bpf.kver_override=5.10.239
+
 # Attestation
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.software.device_id_attestation.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.device_id_attestation.xml

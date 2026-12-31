@@ -534,6 +534,9 @@ PRODUCT_VENDOR_PROPERTIES += \
     persist.vendor.qcomsysd.enabled=1
 
 # Radio
+PRODUCT_PRODUCT_PROPERTIES += \
+    rild.libpath=/vendor/lib64/libril-qc-hal-qmi.so
+
 PRODUCT_VENDOR_PROPERTIES += \
     persist.vendor.data.iwlan.enable=true \
     persist.vendor.radio.add_power_save=1 \
@@ -547,7 +550,6 @@ PRODUCT_VENDOR_PROPERTIES += \
     persist.vendor.radio.report_codec=1 \
     persist.vendor.radio.snapshot_enabled=1 \
     persist.vendor.radio.snapshot_timer=5 \
-    rild.libpath=/vendor/lib64/libril-qc-hal-qmi.so \
     ro.vendor.radio.features_common=3 \
     ro.vendor.se.type=HCE,UICC \
     sys.vendor.shutdown.waittime=500

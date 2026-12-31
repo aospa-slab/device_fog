@@ -41,6 +41,10 @@ on post-fs-data
     chmod 0777 /data/vendor/camera
     chmod 0666 /data/vendor/camera/com.xiaomi.dcal.wd.data
 
+  # Lineage Health
+    chmod 0660 /sys/class/power_supply/battery/input_suspend
+    chown system system /sys/class/power_supply/battery/input_suspend
+    
     # M376 add for saving files of TP selftest
     mkdir /data/vendor/touchpad
     chown system system /data/vendor/touchpad

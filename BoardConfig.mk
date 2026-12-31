@@ -142,24 +142,6 @@ TARGET_LINUX_KERNEL_VERSION := 4.19
 KERNEL_LLVM_SUPPORT := true
 KERNEL_CLANG_VERSION := r563880c
 
-
-BOARD_KERNEL_CMDLINE += \
-    androidboot.console=ttyMSM0 \
-    androidboot.fstab_suffix=qcom \
-    androidboot.init_fatal_reboot_target=recovery \
-    androidboot.hardware=qcom \
-    androidboot.memcg=1 \
-    androidboot.selinux=permissive \
-    androidboot.usbcontroller=4e00000.dwc3 \
-    console=ttyMSM0,115200n8 \
-    earlycon=msm_geni_serial,0x4a90000 \
-    loop.max_part=7 \
-    lpm_levels.sleep_disabled=1 \
-    msm_rtb.filter=0x237 \
-    service_locator.enable=1 \
-    swiotlb=2048 \
-    kpti=off
-
 # Media
 TARGET_DISABLED_UBWC := true
 

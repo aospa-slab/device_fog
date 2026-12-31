@@ -578,6 +578,8 @@ PRODUCT_PACKAGES += \
     update_verifier
 
 # USB
+PRODUCT_HAS_GADGET_HAL := true
+
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/init/init.qcom.usb.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.qcom.usb.rc
 

@@ -192,7 +192,6 @@ PRODUCT_PACKAGES += \
     android.hardware.camera.provider@2.4-service_64 \
     libcamera2ndk_vendor \
     libpng.vendor \
-    libgui_vendor \
     libpiex_shim \
     libstdc++.vendor \
     vendor.qti.hardware.camera.device@1.0.vendor \
@@ -393,12 +392,45 @@ PRODUCT_SYSTEM_PROPERTIES += \
     ro.lmk.swap_free_low_percentage=20
     
 # Media
-PRODUCT_ODM_PROPERTIES += \
+# OMX stays enabled: the camera MediaRecorder resolves its AAC encoder through
+# the OMX store (OMX.qcom.audio.encoder.aac from libOmxAacEnc), and the Dolby
+# AC-4/E-AC-3/DD+ decoders are OMX components as well. The reference build also
+# keeps OMX enabled.
+TARGET_SUPPORTS_OMX_SERVICE := false
+
+MSM_VIDC_TARGET_LIST := bengal
+
+include hardware/qcom/media/conf_files/$(TARGET_BOARD_PLATFORM)/$(TARGET_BOARD_PLATFORM).mk
+
+PRODUCT_COPY_FILES += \
+    device/qcom/common/vendor/media/media_profiles.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_profiles.xml
+
+PRODUCT_PACKAGES += \
+    libOmxCore \
+    libOmxVdec \
+    libOmxVenc \
+    libstagefrighthw \
+    libc2dcolorconvert \
+    init.qti.media.rc \
+    init.qti.media.sh
+
+PRODUCT_PACKAGES += \
+    libavservices_minijail.vendor \
+    libgui_vendor \
+    libstagefright_softomx.vendor \
+    libstagefright_softomx_plugin.vendor \
+    vendor.qti.hardware.capabilityconfigstore@1.0.vendor
+
+#PRODUCT_ODM_PROPERTIES += \
     media.settings.xml=/vendor/etc/media_profiles_khaje.xml \
     vendor.mm.enable.qcom_parser=63963135
 
 PRODUCT_SYSTEM_EXT_PROPERTIES += \
-    debug.stagefright.omx_default_rank=0 \
+    media.settings.xml=/vendor/etc/media_profiles_khaje.xml \
+    media.stagefright.thumbnail.prefer_hw_codecs=true \
+    ro.media.recorder-max-base-layer-fps=60
+
+PRODUCT_SYSTEM_EXT_PROPERTIES += \
     media.aac_51_output_enabled=true \
     media.stagefright.enable-aac=true \
     media.stagefright.enable-fma2dp=true \
@@ -408,6 +440,8 @@ PRODUCT_SYSTEM_EXT_PROPERTIES += \
     media.stagefright.enable-scan=true \
     mmp.enable.3g2=true \
     persist.mm.enable.prefetch=true
+
+PRODUCT_PROPERTY_OVERRIDES += debug.stagefright.omx_default_rank=0
 
 # Netflix
 PRODUCT_SYSTEM_PROPERTIES += \

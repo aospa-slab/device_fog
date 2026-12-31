@@ -249,7 +249,10 @@ TARGET_USE_AIDL_QTI_MEMTRACK := true
 #PRODUCT_PACKAGES += \
     vendor.qti.hardware.memtrack-service
 
-
+PRODUCT_SYSTEM_PROPERTIES += \
+    debug.hwui.use_hint_manager=true \
+    debug.sf.enable_adpf_cpu_hint=true
+    
 PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
     ro.surface_flinger.max_frame_buffer_acquired_buffers=3 \
     ro.surface_flinger.max_virtual_display_dimension=4096
